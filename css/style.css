@@ -74,24 +74,24 @@
 /* ------------------------------- Tokens ---------------------------------- */
 :root {
     /* Surfaces */
-    --ink: #151515;
-    --ink-2: #1f1f1f;
-    --ink-3: #262626;
+    --ink: #104459;
+    --ink-2: #0C3647;
+    --ink-3: #165A74;
     --paper: #FFFFFF;
     --bg: #F8F9FA;
     --ivory: #F8F9FA;
     --ivory-2: #F1F3F5;
 
     /* Lines */
-    --line: rgba(21, 21, 21, 0.08);
-    --line-soft: rgba(21, 21, 21, 0.06);
+    --line: rgba(16, 68, 89, 0.08);
+    --line-soft: rgba(16, 68, 89, 0.06);
     --line-light: rgba(255, 255, 255, 0.14);
 
-    /* Accent - Wameer identity (warm taupe) */
-    --accent: #8C796B;
-    --accent-2: #B7A79A;
-    --accent-deep: #6F5E52;
-    --accent-glow: rgba(140, 121, 107, 0.16);
+    /* Accent - Secondary (Wameer warm) */
+    --accent: #8C7C6D;
+    --accent-2: #A89A8E;
+    --accent-deep: #6F6256;
+    --accent-glow: rgba(140, 124, 109, 0.16);
 
     /* Legacy names mapped to new accent for minimal edits */
     --gold: var(--accent);
@@ -99,9 +99,9 @@
     --gold-deep: var(--accent-deep);
     --gold-glow: var(--accent-glow);
 
-    /* Wameer brand primary */
-    --brand: #084D6A;
-    --brand-soft: rgba(8, 77, 106, 0.08);
+    /* Brand primary */
+    --brand: #104459;
+    --brand-soft: rgba(16, 68, 89, 0.08);
 
     /* Text */
     --text: #1F1F1F;
@@ -122,7 +122,7 @@
     --auction-shadow: rgba(0, 54, 93, 0.12);
 
     /* Project accent */
-    --proj-accent: #B9A07E;
+    --proj-accent: #8C7C6D;
 
     /* Typography */
     --font-body: 'Tajawal', 'Segoe UI', sans-serif;
@@ -684,7 +684,7 @@ body.menu-open .site-header .brand-logo {
 .site-header.scrolled {
     height: var(--header-h-sm);
     color: var(--ink);
-    box-shadow: 0 1px 0 var(--line), 0 10px 40px rgba(15, 15, 15, 0.02);
+    box-shadow: 0 1px 0 var(--line), 0 10px 40px rgba(12, 42, 54, 0.02);
 }
 
 .site-header.scrolled::before {
@@ -801,8 +801,8 @@ body.menu-open .mobile-toggle span:nth-child(3) {
     inset: 0;
     z-index: -2;
     background:
-        linear-gradient(270deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.72) 42%, rgba(10, 10, 10, 0.32) 100%),
-        linear-gradient(to top, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.18) 45%, rgba(10, 10, 10, 0.38) 100%);
+        linear-gradient(270deg, rgba(16, 68, 89, 0.94) 0%, rgba(16, 68, 89, 0.72) 42%, rgba(16, 68, 89, 0.32) 100%),
+        linear-gradient(to top, rgba(16, 68, 89, 0.96) 0%, rgba(16, 68, 89, 0.18) 45%, rgba(16, 68, 89, 0.38) 100%);
 }
 
 .hero::after {
@@ -812,7 +812,7 @@ body.menu-open .mobile-toggle span:nth-child(3) {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(circle at 12% 78%, rgba(185, 160, 126, 0.18), transparent 42%),
+        radial-gradient(circle at 12% 78%, rgba(140, 124, 109, 0.18), transparent 42%),
         linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 25%);
 }
 
@@ -943,7 +943,7 @@ body.menu-open .mobile-toggle span:nth-child(3) {
 /* ------------------------------ Marquee ---------------------------------- */
 .marquee {
     background: var(--ink);
-    border-block: 1px solid rgba(185, 160, 126, 0.22);
+    border-block: 1px solid rgba(140, 124, 109, 0.22);
     overflow: hidden;
     padding-block: 1.15rem;
     position: relative;
@@ -1239,8 +1239,8 @@ body.menu-open .mobile-toggle span:nth-child(3) {
     inset: 0;
     z-index: -1;
     background:
-        radial-gradient(circle at 20% 20%, rgba(185, 160, 126, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 85%, rgba(185, 160, 126, 0.1), transparent 40%);
+        radial-gradient(circle at 20% 20%, rgba(140, 124, 109, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(140, 124, 109, 0.1), transparent 40%);
 }
 
 .cta::after {
@@ -1251,7 +1251,7 @@ body.menu-open .mobile-toggle span:nth-child(3) {
     width: min(78vw, 760px);
     aspect-ratio: 1;
     transform: translate(50%, -50%);
-    border: 1px solid rgba(185, 160, 126, 0.16);
+    border: 1px solid rgba(140, 124, 109, 0.16);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -1289,7 +1289,7 @@ body.menu-open .mobile-toggle span:nth-child(3) {
 
 /* ------------------------------ Footer ----------------------------------- */
 .site-footer {
-    background: #101010;
+    background: #104459;
     color: rgba(255, 255, 255, 0.6);
     padding-top: clamp(4rem, 7vw, 6rem);
     position: relative;
@@ -1301,7 +1301,7 @@ body.menu-open .mobile-toggle span:nth-child(3) {
     inset-inline: 0;
     top: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(185, 160, 126, 0.6), transparent);
+    background: linear-gradient(90deg, transparent, rgba(140, 124, 109, 0.6), transparent);
 }
 
 .footer-grid {
@@ -1584,7 +1584,7 @@ html.js .img-reveal.is-revealed {
     z-index: 2000;
     display: grid;
     place-items: center;
-    background: #080808;
+    background: #0C3647;
     color: var(--paper);
     transition: opacity 0.8s var(--ease), visibility 0.8s var(--ease);
 }
@@ -1666,7 +1666,7 @@ html.js .img-reveal.is-revealed {
         justify-content: center;
         align-items: center;
         gap: 0;
-        background: #080808;
+        background: #0C3647;
         opacity: 0;
         visibility: hidden;
         transform: translateY(-30px);
