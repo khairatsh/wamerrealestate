@@ -36,7 +36,7 @@ const auctionsData = [
         propertiesCount: "15 عقار",
         type: "مزاد إلكتروني",
         image: "assets/images/auctions/netaq-alsharkia/main.png",
-        url: "auction-details.html?id=7",
+        url: "auctions/7-mazad-alsharqiyah.html",
         // ... باقي البيانات
         start: "25 نوفمبر 2027 | 09:00 صباحا",
         end: "29 نوفمبر 2027 | 17:00 مساءً",
@@ -53,7 +53,7 @@ const auctionsData = [
         propertiesCount: "5 عقارات",
         type: "مزاد إلكتروني",
         image: "assets/images/auctions/estithmar-mecca/main.png",
-        url: "auction-details.html?id=6",
+        url: "auctions/6-mazad-makkah.html",
         // ... باقي البيانات
         start: "10 نوفمبر 2026 | 09:00 صباحا",
         end: "15 نوفمبر 2026 | 18:00 مساءً",
@@ -70,7 +70,7 @@ const auctionsData = [
         propertiesCount: "3 عقارات",
         type: "مزاد إلكتروني",
         image: "assets/images/auctions/netaq-alreyad/main.jpg",
-        url: "auction-details.html?id=5",
+        url: "auctions/5-mazad-alriyadh.html",
         // ... باقي البيانات
         start: "15 أكتوبر 2026 | 09:00 صباحا",
         end: "18 أكتوبر 2026 | 18:00 مساءً",

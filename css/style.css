@@ -902,12 +902,9 @@ body.menu-open .mobile-toggle span:nth-child(3) {
 }
 
 .hero-meta .hero-place {
-    font-family: var(--font-latin);
-    font-size: 0.7rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.55);
-    direction: ltr;
+    direction: rtl;
 }
 
 .hero-scroll {
@@ -962,7 +959,6 @@ body.menu-open .mobile-toggle span:nth-child(3) {
 }
 
 .marquee-group span {
-    font-family: var(--font-latin);
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: 0.32em;
