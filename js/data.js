@@ -36,7 +36,7 @@ const auctionsData = [
         propertiesCount: "4 عقارات",
         type: "مزاد إلكتروني",
         image: "assets/images/auctions/aradi-almadinah/main.jfif",
-        url: "assets/images/auctions/aradi-almadinah/main.avif",
+        url: "auctions/1-mazad-arady-almadinah.html",
         // ... باقي البيانات
         start: "07 ديسمبر 2025 | 09:00 صباحا",
         end: "09 ديسمبر 2025 | 18:00 مساءً",
