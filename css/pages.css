@@ -881,8 +881,9 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(270deg, rgba(10, 10, 10, 0.96), rgba(10, 10, 10, 0.68) 58%, rgba(10, 10, 10, 0.36)),
-        linear-gradient(to top, rgba(10, 10, 10, 0.96), transparent 62%);
+    background:
+        linear-gradient(270deg, rgba(16, 68, 89, 0.94) 0%, rgba(16, 68, 89, 0.72) 42%, rgba(16, 68, 89, 0.32) 100%),
+        linear-gradient(to top, rgba(16, 68, 89, 0.96) 0%, rgba(16, 68, 89, 0.18) 45%, rgba(16, 68, 89, 0.38) 100%);
 }
 
 .about-hero h1 {
