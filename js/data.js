@@ -30,53 +30,19 @@ const contactData = {
 // 2. بيانات المزادات الأساسية
 const auctionsData = [
     {
-        id: 7,
-        title: "مزاد الشرقية",
-        location: "المنطقة الشرقية",
-        propertiesCount: "15 عقار",
+        id: 1,
+        title: "مزاد أراضي المدينة",
+        location: "المدينة المنورة",
+        propertiesCount: "4 عقارات",
         type: "مزاد إلكتروني",
-        image: "assets/images/auctions/netaq-alsharkia/main.png",
-        url: "auctions/7-mazad-alsharqiyah.html",
+        image: "assets/images/auctions/aradi-almadinah/main.jfif",
+        url: "assets/images/auctions/aradi-almadinah/main.avif",
         // ... باقي البيانات
-        start: "25 نوفمبر 2027 | 09:00 صباحا",
-        end: "29 نوفمبر 2027 | 17:00 مساءً",
+        start: "07 ديسمبر 2025 | 09:00 صباحا",
+        end: "09 ديسمبر 2025 | 18:00 مساءً",
         // الأسطر المسؤولة عن الأتمتة:
-        startDateISO: "2027-11-25T09:00:00", // وقت البداية
-        endDateISO: "2027-11-29T17:00:00",   // وقت النهاية
-        brochureLink: "#", // رابط الكتيب الخاص بجدة
-        participateLink: "#" // رابط المشاركة الخاص بجدة
-    },
-    {
-        id: 6,
-        title: "مزاد مكة",
-        location: "مكة",
-        propertiesCount: "5 عقارات",
-        type: "مزاد إلكتروني",
-        image: "assets/images/auctions/estithmar-mecca/main.png",
-        url: "auctions/6-mazad-makkah.html",
-        // ... باقي البيانات
-        start: "10 نوفمبر 2026 | 09:00 صباحا",
-        end: "15 نوفمبر 2026 | 18:00 مساءً",
-        // الأسطر المسؤولة عن الأتمتة:
-        startDateISO: "2026-11-10T09:00:00", // وقت البداية
-        endDateISO: "2026-11-15T18:00:00",   // وقت النهاية
-        brochureLink: "#", // رابط الكتيب الخاص بجدة
-        participateLink: "#" // رابط المشاركة الخاص بجدة
-    },
-    {
-        id: 5,
-        title: "مزاد الرياض",
-        location: "الرياض",
-        propertiesCount: "3 عقارات",
-        type: "مزاد إلكتروني",
-        image: "assets/images/auctions/netaq-alreyad/main.jpg",
-        url: "auctions/5-mazad-alriyadh.html",
-        // ... باقي البيانات
-        start: "15 أكتوبر 2026 | 09:00 صباحا",
-        end: "18 أكتوبر 2026 | 18:00 مساءً",
-        // الأسطر المسؤولة عن الأتمتة:
-        startDateISO: "2026-10-15T09:00:00", // وقت البداية
-        endDateISO: "2026-10-18T18:00:00",   // وقت النهاية
+        startDateISO: "2025-12-07T09:00:00", // وقت البداية
+        endDateISO: "2025-12-09T18:00:00",   // وقت النهاية
         brochureLink: "#", // رابط الكتيب الخاص بجدة
         participateLink: "#" // رابط المشاركة الخاص بجدة
     }
@@ -113,49 +79,41 @@ const auctionPropertiesData = [
 
     {
         id: 201,
-        auctionId: 6,
-        title: "فندق",
+        auctionId: 1,
+        title: "أرض",
         area: "200.54 متر مربع",
-        deedNumber: "xxxxxx", // رقم الصك
-        description: "فندق .",
-        image: "assets/images/auctions/estithmar-mecca/main.png"
+        deedNumber: "123456789", // رقم الصك
+        description: "تفاصيل العقار.",
+        image: "assets/images/auctions/aradi-almadinah/1.png"
+    },
+    {
+        id: 202,
+        auctionId: 1,
+        title: "أرض",
+        area: "200.54 متر مربع",
+        deedNumber: "123456789", // رقم الصك
+        description: "تفاصيل العقار.",
+        image: "assets/images/auctions/aradi-almadinah/2.png"
+    },
+    {
+        id: 203,
+        auctionId: 1,
+        title: "أرض",
+        area: "200.54 متر مربع",
+        deedNumber: "123456789", // رقم الصك
+        description: "تفاصيل العقار.",
+        image: "assets/images/auctions/aradi-almadinah/3.png"
     },
     {
         id: 204,
-        auctionId: 6,
-        title: "أرض خام",
-        area: "50,000 متر مربع",
-        deedNumber: "xxxxxxxxx", // رقم الصك
-        description: "أرض خام .",
-        image: "assets/images/auctions/estithmar-mecca/main.png"
+        auctionId: 1,
+        title: "أرض",
+        area: "200.54 متر مربع",
+        deedNumber: "123456789", // رقم الصك
+        description: "تفاصيل العقار.",
+        image: "assets/images/auctions/aradi-almadinah/4.png"
     },
-    {
-        id: 205,
-        auctionId: 6,
-        title: "عمارة",
-        area: "200 متر مربع",
-        deedNumber: "xxxxxx", // رقم الصك
-        description: "عمارة سكنية تجارية .",
-        image: "assets/images/auctions/estithmar-mecca/main.png"
-    },
-    {
-        id: 206,
-        auctionId: 6,
-        title: "عمارة",
-        area: "200 متر مربع",
-        deedNumber: "xxxxxxxxx", // رقم الصك
-        description: "عمارة سكنية .",
-        image: "assets/images/auctions/estithmar-mecca/main.png"
-    },
-    {
-        id: 207,
-        auctionId: 6,
-        title: "عمارة",
-        area: "800 متر مربع",
-        deedNumber: "xxxxxxxxxxxxx", // رقم الصك
-        description: "عمارة سكنية .",
-        image: "assets/images/auctions/estithmar-mecca/main.png"
-    }
+    
 
 ]
 
