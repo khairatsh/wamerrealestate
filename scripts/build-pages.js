@@ -138,7 +138,7 @@ function pageHead({ title, description, canonical, ogImage, type = 'website', ex
     <meta name="twitter:description" content="${safeDesc}">
     <meta name="twitter:image" content="${safeOgImage}">
 ${extraMeta}
-    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/logo/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/logo/wameer-logo.png">
     <link rel="preload" href="infath-fonts/RuaqArabic-Light.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="infath-fonts/RuaqArabic-Medium.ttf" as="font" type="font/ttf" crossorigin>
