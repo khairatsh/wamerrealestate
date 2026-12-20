@@ -256,12 +256,13 @@ function buildAuctionPage(auction, properties, contactData, computeAuctionStatus
     ? properties.map((prop, index) => {
         const pPath = propertyPath(prop);
         const deed = formatDeed(prop.deedNumber);
+        const propImg = (Array.isArray(prop.images) && prop.images.find(x=>x)) || prop.image || auction.image || '';
         const deedHtml = deed ? `<span class="prop-area deed"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> صك رقم: <strong>${escapeHtml(deed)}</strong></span>` : '';
         return `
                     <article class="prop-card" data-reveal data-delay="${(index % 3) * 100}">
                         <a href="${escapeHtml(pPath)}" style="color:inherit;text-decoration:none;display:block;">
                         <div class="prop-img">
-                            <img src="${escapeHtml(prop.image || auction.image)}" alt="${escapeHtml(prop.title)}" loading="lazy" decoding="async"
+                            <img src="${escapeHtml(propImg)}" alt="${escapeHtml(prop.title)}" loading="lazy" decoding="async"
                                  onerror="this.onerror=null; this.src='${escapeHtml(auction.image || '')}';">
                         </div>
                         <div class="prop-content">
@@ -311,11 +312,15 @@ ${headerHtml()}
         <!-- Auction hero -->
         <section class="auction-hero" style="background-image: url('${escapeHtml(auction.image || '')}');">
             <div class="container auction-hero-inner">
-                <div class="auction-logo auction-logo--light" data-reveal>
-                    <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58">
+                <div class="auction-hero-brand" data-reveal style="display:flex;align-items:center;gap:18px;margin-bottom:1.2rem;">
+                    <div class="auction-logo auction-logo--light" style="margin:0;flex:0 0 auto;line-height:0;">
+                        <img src="assets/logo/auc.svg" alt="شعار المزاد" style="height:calc(clamp(1.6rem, 4.8vw, 3.4rem) * 2.44);width:auto;display:block;">
+                    </div>
+                    <div class="auction-hero-brand-text">
+                        <div class="auction-hero-title" style="margin:0;padding-bottom:0.2em;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">مزاد</div>
+                        <h1 class="auction-hero-title" data-reveal data-delay="80" style="margin:0;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">${escapeHtml(auction.title)}</h1>
+                    </div>
                 </div>
-                <span class="eyebrow eyebrow-light" data-reveal>Auction · ${escapeHtml(auction.type || '')}</span>
-                <h1 class="auction-hero-title" data-reveal data-delay="80">${escapeHtml(auction.title)}</h1>
                 <div class="auction-hero-meta" data-reveal data-delay="160">
                     <span class="hero-badge ${statusCls}">${liveDot}${escapeHtml(status)}</span>
                     <span><i class="bi bi-geo-alt"></i> ${escapeHtml(auction.location || '')}</span>
@@ -400,12 +405,26 @@ ${footerHtml()}
 </html>`;
 }
 
+function getPropertyImages(prop, auction) {
+  const list = [];
+  if (Array.isArray(prop.images)) {
+    for (const img of prop.images) {
+      if (typeof img === 'string' && img.trim()) list.push(img.trim());
+    }
+  }
+  if (!list.length && typeof prop.image === 'string' && prop.image.trim()) list.push(prop.image.trim());
+  if (!list.length && auction && auction.image) list.push(auction.image);
+  return list.slice(0, 5);
+}
+
 function buildPropertyPage(prop, auction, allAuctionProps, contactData, computeAuctionStatus) {
   const status = getStatus(computeAuctionStatus, auction);
   const pPath = propertyPath(prop);
   const aPath = auctionPath(auction);
   const canonical = absUrl(pPath);
-  const ogImage = absUrl(prop.image || auction.image || 'assets/images/development/aqaronaresidence1/hero.jpg');
+  const propImages = getPropertyImages(prop, auction);
+  const primaryImage = propImages[0] || auction.image || 'assets/images/development/aqaronaresidence1/hero.jpg';
+  const ogImage = absUrl(primaryImage);
   const deed = formatDeed(prop.deedNumber);
   const deedLabel = deed || `ID-${prop.id}`;
   const title = `${prop.title} رقم صك ${deedLabel} | ${auction.title} | وامر العقارية`;
@@ -425,11 +444,12 @@ function buildPropertyPage(prop, auction, allAuctionProps, contactData, computeA
   const otherPropsHTML = otherProps.length > 0 ? otherProps.map((op, index) => {
     const opPath = propertyPath(op);
     const odeed = formatDeed(op.deedNumber);
+    const opImg = (Array.isArray(op.images) && op.images.find(x=>x)) || op.image || auction.image || '';
     return `
                     <article class="prop-card" data-reveal data-delay="${(index % 3) * 100}">
                         <a href="${escapeHtml(opPath)}" style="color:inherit;text-decoration:none;display:block;">
                         <div class="prop-img">
-                            <img src="${escapeHtml(op.image || auction.image)}" alt="${escapeHtml(op.title)}" loading="lazy" decoding="async"
+                            <img src="${escapeHtml(opImg)}" alt="${escapeHtml(op.title)}" loading="lazy" decoding="async"
                                  onerror="this.onerror=null; this.src='${escapeHtml(auction.image || '')}';">
                         </div>
                         <div class="prop-content">
@@ -474,19 +494,61 @@ function buildPropertyPage(prop, auction, allAuctionProps, contactData, computeA
     }
   };
 
+  const detailFields = [
+    { label: 'نوع العقار', value: prop.title },
+    { label: 'المساحة', value: prop.area },
+    { label: 'رقم الصك', value: deedLabel },
+    { label: 'الاستخدام', value: prop.usage },
+    { label: 'الحي', value: prop.district },
+    { label: 'المدينة', value: prop.city },
+    { label: 'رقم المخطط', value: prop.planNumber },
+    { label: 'رقم القطعة', value: prop.plotNumber },
+    { label: 'شحن المحفظة', value: prop.walletCharge },
+    { label: 'رقم طلب التنفيذ', value: prop.executionRequestNumber },
+  ].filter(f => String(f.value ?? '').trim() !== '');
+
+  const detailsHTML = detailFields.map(f => `
+                        <div class="info-item">
+                            <strong>${escapeHtml(f.label)}</strong>
+                            <span>${escapeHtml(String(f.value))}</span>
+                        </div>`).join('');
+
+  const galleryId = `prop-gallery-${prop.id}`;
+  const galleryHTML = propImages.length ? `
+                    <div class="prop-gallery" id="${galleryId}" data-gallery style="margin:0 0 1.5rem 0;">
+                        <div class="prop-gallery-viewport" style="position:relative;overflow:hidden;background:#0b2230;aspect-ratio:16/9;">
+                            ${propImages.map((img, i) => `
+                            <img src="${escapeHtml(img)}" alt="${escapeHtml(prop.title)} - صورة ${i + 1}" data-gallery-slide loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"
+                                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i === 0 ? '1' : '0'};transition:opacity .45s ease;${i === 0 ? '' : 'pointer-events:none;'}">`).join('')}
+                            ${propImages.length > 1 ? `
+                            <button type="button" data-gallery-prev aria-label="الصورة السابقة" style="position:absolute;top:50%;right:12px;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:20px;line-height:1;z-index:2;">&#8249;</button>
+                            <button type="button" data-gallery-next aria-label="الصورة التالية" style="position:absolute;top:50%;left:12px;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:20px;line-height:1;z-index:2;">&#8250;</button>
+                            <div data-gallery-counter style="position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.45);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;z-index:2;">1 / ${propImages.length}</div>` : ''}
+                        </div>
+                        ${propImages.length > 1 ? `
+                        <div style="display:flex;justify-content:center;gap:8px;margin-top:10px;">
+                            ${propImages.map((_, i) => `<button type="button" data-gallery-dot="${i}" aria-label="صورة ${i + 1}" style="width:8px;height:8px;border-radius:50%;border:0;padding:0;background:${i === 0 ? '#0f6f78' : '#cfd8dc'};cursor:pointer;"></button>`).join('')}
+                        </div>` : ''}
+                    </div>` : '';
+
   return pageHead({ title, description, canonical, ogImage, type: 'website', jsonLd }) + `
 <body>
 ${headerHtml()}
 
     <main id="auction-dynamic-content">
         <!-- Property hero -->
-        <section class="auction-hero" style="background-image: url('${escapeHtml(prop.image || auction.image || '')}');">
+        <section class="auction-hero">
             <div class="container auction-hero-inner">
-                <div class="auction-logo auction-logo--light" data-reveal>
-                    <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58">
+                <div class="auction-hero-brand" data-reveal style="display:flex;align-items:center;gap:18px;margin-bottom:1.2rem;">
+                    <div class="auction-logo auction-logo--light" style="margin:0;flex:0 0 auto;line-height:0;">
+                        <img src="assets/logo/auc.svg" alt="شعار المزاد" style="height:calc(clamp(1.6rem, 4.8vw, 3.4rem) * 2.44);width:auto;display:block;">
+                    </div>
+                    <div class="auction-hero-brand-text">
+                        <div class="auction-hero-title" style="margin:0;padding-bottom:0.2em;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">مزاد</div>
+                        <h1 class="auction-hero-title" data-reveal data-delay="80" style="margin:0;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">${escapeHtml(auction.title)}</h1>
+                    </div>
                 </div>
-                <span class="eyebrow eyebrow-light" data-reveal>Property · ${escapeHtml(auction.title)}</span>
-                <h1 class="auction-hero-title" data-reveal data-delay="80">${escapeHtml(prop.title)} - صك رقم ${escapeHtml(deedLabel)}</h1>
+                <p class="auction-hero-title" data-reveal data-delay="120" style="margin:0 0 1.2rem 0;font-size:clamp(1.1rem,2.8vw,1.8rem);">${escapeHtml(prop.title)} - صك رقم ${escapeHtml(deedLabel)}</p>
                 <div class="auction-hero-meta" data-reveal data-delay="160">
                     <span class="hero-badge ${statusCls}">${liveDot}${escapeHtml(status)}</span>
                     <span><i class="bi bi-geo-alt"></i> ${escapeHtml(auction.location || '')}</span>
@@ -510,39 +572,9 @@ ${headerHtml()}
                 <div class="overview-info">
                     <span class="eyebrow">Property Details</span>
                     <h2>تفاصيل العقار</h2>
+                    ${galleryHTML}
                     <div class="info-list">
-                        <div class="info-item">
-                            <strong>اسم العقار</strong>
-                            <span>${escapeHtml(prop.title)}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>رقم الصك</strong>
-                            <span>${escapeHtml(deedLabel)}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>المساحة</strong>
-                            <span>${escapeHtml(prop.area || '')}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>المزاد</strong>
-                            <span><a href="${escapeHtml(aPath)}" style="color:inherit;text-decoration:underline;">${escapeHtml(auction.title)}</a></span>
-                        </div>
-                        <div class="info-item">
-                            <strong>موقع المزاد</strong>
-                            <span>${escapeHtml(auction.location || '')}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>حالة المزاد</strong>
-                            <span>${escapeHtml(status)}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>بداية المزاد</strong>
-                            <span>${escapeHtml(auction.start || '')}</span>
-                        </div>
-                        <div class="info-item">
-                            <strong>نهاية المزاد</strong>
-                            <span>${escapeHtml(auction.end || '')}</span>
-                        </div>
+                        ${detailsHTML}
                     </div>
                     <div class="auction-note">
                         ${escapeHtml(prop.description || '')}
@@ -583,6 +615,28 @@ ${footerHtml()}
 
     <script src="js/data.js?v=12"></script>
     <script src="js/main.js?v=12"></script>
+    <script>
+    (function(){
+      document.querySelectorAll('[data-gallery]').forEach(function(g){
+        var slides=g.querySelectorAll('[data-gallery-slide]');
+        var dots=g.querySelectorAll('[data-gallery-dot]');
+        var prev=g.querySelector('[data-gallery-prev]');
+        var next=g.querySelector('[data-gallery-next]');
+        var counter=g.querySelector('[data-gallery-counter]');
+        if(!slides.length) return;
+        var i=0;
+        function show(n){
+          i=(n+slides.length)%slides.length;
+          slides.forEach(function(s,idx){ s.style.opacity=idx===i?'1':'0'; s.style.pointerEvents=idx===i?'auto':'none'; });
+          dots.forEach(function(d,idx){ d.style.background=idx===i?'#0f6f78':'#cfd8dc'; });
+          if(counter) counter.textContent=(i+1)+' / '+slides.length;
+        }
+        if(prev) prev.addEventListener('click', function(){ show(i-1); });
+        if(next) next.addEventListener('click', function(){ show(i+1); });
+        dots.forEach(function(d){ d.addEventListener('click', function(){ show(parseInt(d.getAttribute('data-gallery-dot'),10)||0); }); });
+      });
+    })();
+    </script>
 </body>
 </html>`;
 }

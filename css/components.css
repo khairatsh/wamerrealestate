@@ -95,9 +95,11 @@
 .breadcrumb {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
     margin-top: 1.8rem;
     font-size: 0.8rem;
+    line-height: 1.8;
     color: rgba(255, 255, 255, 0.45);
 }
 

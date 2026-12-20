@@ -61,7 +61,7 @@
         <section class="auction-hero">
             <div class="container auction-hero-inner">
                 <div class="auction-logo auction-logo--light">
-                    <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58">
+                    <img src="assets/logo/auc.svg" alt="شعار المزاد" width="72" height="90">
                 </div>
                 <h1 class="auction-hero-title">جاري تحميل تفاصيل المزاد...</h1>
             </div>
@@ -122,8 +122,8 @@
         </div>
     </footer>
 
-    <script src="js/data.js?v=12"></script>
-    <script src="js/main.js?v=12"></script>
+    <script src="js/data.js?v=13"></script>
+    <script src="js/main.js?v=13"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
@@ -132,7 +132,9 @@
 
 /* STATIC_AUCTION_REDIRECT_START */
             const STATIC_AUCTION_PAGES = {
-          "1": "auctions/1-mazad-arady-almadinah.html"
+          "1": "auctions/1-arady-almadinah.html",
+          "2": "auctions/2-knoz-almadinah.html",
+          "3": "auctions/3-joahr-almadinah.html"
 };
             if (STATIC_AUCTION_PAGES[auctionId]) {
                 window.location.replace(STATIC_AUCTION_PAGES[auctionId] + window.location.hash);
@@ -179,7 +181,7 @@
                     <article class="prop-card" data-reveal data-delay="${(index % 3) * 100}">
                         <a href="${prop.deedNumber && /^[0-9]{5,}$/.test(String(prop.deedNumber).trim()) ? `properties/${String(prop.deedNumber).trim()}.html` : `properties/property-${prop.id}.html`}" style="color:inherit;text-decoration:none;display:block;">
                         <div class="prop-img">
-                            <img src="${prop.image}" alt="${prop.title}" loading="lazy" decoding="async"
+                            <img src="${(prop.images && prop.images.find(function(x){return x;})) || prop.image}" alt="${prop.title}" loading="lazy" decoding="async"
                                  onerror="this.onerror=null; this.src='${auction.image}';">
                         </div>
                         <div class="prop-content">
@@ -203,11 +205,15 @@
                 <!-- Auction hero -->
                 <section class="auction-hero" style="background-image: url('${auction.image}');">
                     <div class="container auction-hero-inner">
-                        <div class="auction-logo auction-logo--light" data-reveal>
-                            <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58">
+                        <div class="auction-hero-brand" data-reveal style="display:flex;align-items:center;gap:18px;margin-bottom:1.2rem;">
+                            <div class="auction-logo auction-logo--light" style="margin:0;flex:0 0 auto;line-height:0;">
+                                <img src="assets/logo/auc.svg" alt="شعار المزاد" style="height:calc(clamp(1.6rem, 4.8vw, 3.4rem) * 2.44);width:auto;display:block;">
+                            </div>
+                            <div class="auction-hero-brand-text">
+                                <div class="auction-hero-title" style="margin:0;padding-bottom:0.2em;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">مزاد</div>
+                                <h1 class="auction-hero-title" data-reveal data-delay="80" style="margin:0;font-size:clamp(1.6rem, 4.8vw, 3.4rem);">${auction.title}</h1>
+                            </div>
                         </div>
-                        <span class="eyebrow eyebrow-light" data-reveal>Auction · ${auction.type}</span>
-                        <h1 class="auction-hero-title" data-reveal data-delay="80">${auction.title}</h1>
                         <div class="auction-hero-meta" data-reveal data-delay="160">
                             <span class="hero-badge ${statusClass}">${liveDot}${auction.status}</span>
                             <span><i class="bi bi-geo-alt"></i> ${auction.location}</span>

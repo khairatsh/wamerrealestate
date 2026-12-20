@@ -7,7 +7,7 @@
 .filters-section {
     background: var(--paper);
     border-bottom: 1px solid var(--auction-line);
-    padding-block: clamp(1.8rem, 3vw, 2.6rem);
+    padding-block: clamp(1rem, 2vw, 1.4rem);
 }
 
 .filters-container {
@@ -15,6 +15,30 @@
     max-width: var(--container);
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+    background: #fff;
+    border: 1px solid var(--auction-line);
+    border-radius: 14px;
+    padding: 0.55rem 0.75rem;
+    box-shadow: 0 6px 24px rgba(11, 34, 48, 0.04);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.filters-bar::-webkit-scrollbar {
+    height: 4px;
+}
+.filters-bar::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.12);
+    border-radius: 4px;
 }
 
 .filters-head {
@@ -45,8 +69,11 @@
 }
 
 .results-count {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--auction-ink-soft);
+    white-space: nowrap;
+    margin-inline-start: auto;
+    padding-inline-start: 0.5rem;
 }
 
 .results-count strong {
@@ -55,40 +82,67 @@
 }
 
 .filters-top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-bottom: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+    flex: 0 0 auto;
+}
+
+.filters-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--auction-line);
+    flex: 0 0 auto;
 }
 
 .filter-btn {
     position: relative;
-    padding: 0.62rem 1.15rem;
+    padding: 0.55rem 0.9rem;
     color: var(--auction-ink-soft);
-    font-size: 0.9rem;
-    transition: color 0.35s var(--ease);
+    font-size: 0.88rem;
+    white-space: nowrap;
+    border-radius: 10px;
+    transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 .filter-btn::after {
-    content: '';
-    position: absolute;
-    inset-inline: 1.15rem;
-    bottom: 0.3rem;
-    height: 1px;
-    background: var(--auction-teal);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform 0.45s var(--ease-out);
+    display: none;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
+.filter-btn:hover {
     color: var(--auction-dark);
+    background: var(--auction-teal-wash);
 }
 
-.filter-btn:hover::after,
-.filter-btn.active::after {
-    transform: scaleX(1);
+.filter-btn.active {
+    color: #fff;
+    background: var(--auction-dark);
+}
+
+.filters-search-wrap {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 180px;
+}
+
+.filters-search-wrap .bi-search {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 0.9rem;
+    transform: translateY(-50%);
+    color: var(--auction-ink-faint);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.filters-search-wrap .filter-input {
+    width: 100%;
+    padding-inline-start: 2.2rem;
+}
+
+.filters-search-wrap:focus-within .bi-search {
+    color: var(--auction-teal);
 }
 
 .filters-bottom {
@@ -99,18 +153,22 @@
 
 .filter-input,
 .filter-select {
-    flex: 1;
-    min-width: 200px;
-    height: 50px;
-    padding-inline: 1.1rem;
+    height: 44px;
+    padding-inline: 0.9rem;
     background: var(--auction-teal-wash);
-    border: 1px solid var(--auction-line);
-    border-radius: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
     color: var(--auction-dark);
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     outline: none;
-    transition: border-color 0.35s var(--ease), background-color 0.35s var(--ease);
+    transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.filter-select {
+    flex: 0 0 170px;
+    min-width: 140px;
+    cursor: pointer;
 }
 
 .filter-input::placeholder {
@@ -119,12 +177,9 @@
 
 .filter-input:focus,
 .filter-select:focus {
-    border-color: var(--auction-blue);
-    background: var(--paper);
-}
-
-.filter-select {
-    cursor: pointer;
+    border-color: rgba(15, 111, 120, 0.35);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 111, 120, 0.06);
 }
 
 .auctions-page-wrapper {
@@ -1353,7 +1408,14 @@ textarea.form-control {
 @media (max-width: 720px) {
     .auction-hero,
     .project-hero {
-        min-height: 58vh;
+        min-height: 0;
+        padding-block: calc(var(--header-h) + 1.5rem) 4.8rem;
+        overflow: visible;
+    }
+
+    .breadcrumb {
+        margin-top: 1rem;
+        font-size: 0.76rem;
     }
 
     .props-grid,
@@ -1389,25 +1451,49 @@ textarea.form-control {
         grid-template-columns: 1fr 1fr;
     }
 
+    .filters-bar {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 0.75rem;
+        border-radius: 12px;
+        overflow-x: visible;
+    }
+
     .filters-top {
-        gap: 0.1rem;
+        width: 100%;
+        order: 1;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .filters-divider {
+        display: none;
+    }
+
+    .filters-search-wrap {
+        order: 2;
+        flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .filter-select {
+        order: 3;
+        flex: 1 1 calc(50% - 0.3rem);
+        min-width: 0;
+        width: auto;
+    }
+
+    .results-count {
+        order: 4;
+        width: 100%;
+        margin-inline-start: 0;
+        padding-inline-start: 0;
+        text-align: start;
     }
 
     .filter-btn {
-        padding: 0.55rem 0.85rem;
-        font-size: 0.85rem;
-    }
-
-    .filter-btn::after {
-        inset-inline: 0.85rem;
-    }
-
-    .filter-input,
-    .filter-select {
-        min-width: 100%;
-    }
-
-    .filters-bottom {
-        flex-direction: column;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.84rem;
     }
 }

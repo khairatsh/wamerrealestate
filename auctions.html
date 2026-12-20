@@ -63,9 +63,9 @@
             <div class="page-hero-bg" style="background-image: url('assets/images/auctions/aradi-almadinah/main.avif');"></div>
             <div class="container page-hero-inner">
                 <div class="auction-logo auction-logo--light">
-                    <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58">
+                    <!-- <img src="assets/logo/auc.svg" alt="شعار المزاد" width="46" height="58"> -->
                 </div>
-                <span class="eyebrow eyebrow-light">Auction House</span>
+                <!-- <span class="eyebrow eyebrow-light">Auction House</span> -->
                 <h1 class="page-hero-title">المزادات العقارية</h1>
                 <p>مزادات عقارية إلكترونية تديرها وامر العقارية بشفافية واحترافية، لتمنحك فرصًا استثمارية موثوقة في مختلف مناطق المملكة.</p>
                 <div class="page-hero-meta">
@@ -78,23 +78,22 @@
         <!-- =========================== Filters ========================== -->
         <section class="filters-section">
             <div class="filters-container">
-                <div class="filters-head">
-                    <span class="filter-label">Filter Auctions</span>
-                    <span class="results-count" id="results-count"></span>
-                </div>
-
-                <div class="filters-top" id="status-filters">
-                    <button class="filter-btn active" type="button" data-status="all">الكل</button>
-                </div>
-
-                <div class="filters-bottom">
-                    <input type="text" id="search-input" class="filter-input" placeholder="ابحث عن مزاد أو عقار...">
+                <div class="filters-bar">
+                    <div class="filters-top" id="status-filters">
+                        <button class="filter-btn active" type="button" data-status="all">الكل</button>
+                    </div>
+                    <div class="filters-divider" aria-hidden="true"></div>
+                    <div class="filters-search-wrap">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="text" id="search-input" class="filter-input" placeholder="ابحث عن مزاد أو عقار...">
+                    </div>
                     <select id="city-filter" class="filter-select" aria-label="تصفية حسب المدينة">
                         <option value="all">جميع المدن</option>
                     </select>
                     <select id="type-filter" class="filter-select" aria-label="تصفية حسب النوع">
                         <option value="all">جميع الأنواع</option>
                     </select>
+                    <span class="results-count" id="results-count"></span>
                 </div>
             </div>
         </section>
@@ -159,8 +158,8 @@
         </div>
     </footer>
 
-    <script src="js/data.js?v=12"></script>
-    <script src="js/main.js?v=12"></script>
+    <script src="js/data.js?v=13"></script>
+    <script src="js/main.js?v=13"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const grid = document.getElementById('auctions-page-grid');
